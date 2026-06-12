@@ -76,12 +76,20 @@
   }
 
   // 合計金額を数字が転がるアニメーションで更新
+  // ・連続入力時は前のアニメーションを必ず打ち切る（表示の競合防止）
+  // ・タブが非表示の時はrequestAnimationFrameが止まるため即時反映する
   var prevTotal = 0;
+  var totalAnimId = null;
   function animateTotal(to) {
     var from = prevTotal;
     prevTotal = to;
+    if (totalAnimId) { cancelAnimationFrame(totalAnimId); totalAnimId = null; }
     var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced || from === to) { el.total.textContent = yen(to); return; }
+    if (reduced || from === to || document.hidden) {
+      el.total.textContent = yen(to);
+      el.total.classList.remove('is-bump');
+      return;
+    }
     var start = null;
     var DUR = 350;
     el.total.classList.add('is-bump');
@@ -90,10 +98,10 @@
       var p = Math.min((ts - start) / DUR, 1);
       var eased = 1 - Math.pow(1 - p, 3);
       el.total.textContent = yen(Math.round(from + (to - from) * eased));
-      if (p < 1) { requestAnimationFrame(tick); }
-      else { el.total.classList.remove('is-bump'); }
+      if (p < 1) { totalAnimId = requestAnimationFrame(tick); }
+      else { totalAnimId = null; el.total.classList.remove('is-bump'); }
     }
-    requestAnimationFrame(tick);
+    totalAnimId = requestAnimationFrame(tick);
   }
 
   function render() {

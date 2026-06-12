@@ -54,6 +54,7 @@ strong{
   background:linear-gradient(transparent 70%, rgba(232,115,42,.25) 70%);
 }
 .sp-only{ display:none; }
+.nowrap{ white-space:nowrap; }
 
 .container{ max-width:1060px; margin:0 auto; padding:0 24px; }
 .container-narrow{ max-width:720px; }
