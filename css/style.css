@@ -296,35 +296,6 @@ strong{
 }
 .promise-body p{ font-size:14.5px; color:var(--navy-soft); }
 
-/* ============ 施工イメージバンド ============ */
-.band{
-  position:relative; overflow:hidden;
-  min-height:clamp(280px, 42vw, 460px);
-  display:flex; align-items:center;
-  border-top:1px solid var(--line); border-bottom:1px solid var(--line);
-}
-.band-img{
-  position:absolute; inset:0; width:100%; height:100%;
-  object-fit:cover; object-position:center;
-}
-.band::after{
-  content:""; position:absolute; inset:0;
-  background:linear-gradient(90deg, rgba(15,36,56,.88) 0%, rgba(15,36,56,.66) 42%, rgba(15,36,56,.12) 100%);
-}
-.band-overlay{
-  position:relative; z-index:1;
-  max-width:1060px; width:100%; margin:0 auto; padding:0 24px;
-  color:#fff;
-}
-.band-lead{
-  font-family:var(--display); font-weight:900;
-  font-size:clamp(24px, 3.6vw, 40px); letter-spacing:.06em; line-height:1.4;
-}
-.band-sub{
-  margin-top:16px; max-width:440px;
-  font-size:14px; color:#D6E1EA; line-height:2;
-}
-
 /* ============ 料金シミュレーター ============ */
 .price{
   background:var(--navy);
