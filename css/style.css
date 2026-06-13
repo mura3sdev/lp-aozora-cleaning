@@ -10,7 +10,7 @@
   --navy:    #17324F;   /* メイン: 濃藍 */
   --navy-deep:#0F2438;
   --navy-soft:#3D5670;
-  --mute:    #6E8092;
+  --mute:    #56697B;
   --orange:  #E8732A;   /* アクセント: 作業着オレンジ */
   --orange-deep:#C95E1C;
   --sky:     #E3EDF4;
@@ -134,15 +134,15 @@ strong{
 }
 .fv-tag{
   display:inline-block;
-  font-size:12px; font-weight:700; letter-spacing:.16em;
+  font-size:13px; font-weight:700; letter-spacing:.14em;
   color:var(--orange);
   border:1.5px solid var(--orange); border-radius:3px;
-  padding:4px 14px; margin-bottom:22px;
+  padding:5px 15px; margin-bottom:20px;
 }
 .fv-catch{
   font-family:var(--display); font-weight:900;
   font-size:clamp(32px, 5vw, 56px);
-  line-height:1.4; letter-spacing:.05em;
+  line-height:1.28; letter-spacing:.05em;
 }
 .fv-catch em{
   font-style:normal; color:var(--orange);
@@ -509,7 +509,7 @@ strong{
 .area-box::before{ left:-2px; top:-2px; border-right:none; border-bottom:none; }
 .area-box::after{ right:-2px; bottom:-2px; border-left:none; border-top:none; }
 .area-title{
-  font-family:var(--display); font-weight:900; font-size:18px; letter-spacing:.2em;
+  font-family:var(--display); font-weight:900; font-size:18px; letter-spacing:.14em;
   margin-bottom:10px;
 }
 .area-main{
@@ -552,6 +552,30 @@ strong{
 }
 .form-note{ margin-top:12px; font-size:11px; color:var(--mute); text-align:center; }
 
+/* シミュレーター→フォーム自動転記の視覚フィードバック */
+.sim-toast{
+  position:fixed; left:50%; bottom:24px; transform:translate(-50%, 24px);
+  z-index:120;
+  background:var(--navy); color:#fff;
+  font-size:13.5px; font-weight:700; letter-spacing:.04em;
+  padding:13px 24px; border-radius:6px;
+  border-left:4px solid var(--orange);
+  box-shadow:0 12px 32px rgba(15,36,56,.32);
+  opacity:0; pointer-events:none;
+  transition:opacity .3s ease, transform .3s ease;
+  max-width:calc(100% - 32px);
+}
+.sim-toast.is-show{ opacity:1; transform:translate(-50%, 0); }
+@keyframes fieldFlash{
+  0%{ border-color:var(--orange); box-shadow:0 0 0 4px rgba(232,115,42,.25); }
+  100%{ border-color:var(--line); box-shadow:0 0 0 0 rgba(232,115,42,0); }
+}
+#fMessage.is-flash{ animation:fieldFlash 1.4s ease; }
+@media (prefers-reduced-motion: reduce){
+  .sim-toast{ transition:opacity .2s ease; }
+  #fMessage.is-flash{ animation:none; }
+}
+
 /* 送信ボタン3状態 */
 .btn-spinner{
   display:none;
@@ -588,7 +612,7 @@ strong{
   text-align:center; padding:32px 24px 96px;
 }
 .footer-logo{
-  font-family:var(--display); font-weight:900; font-size:18px; letter-spacing:.22em;
+  font-family:var(--display); font-weight:900; font-size:18px; letter-spacing:.14em;
   color:#fff; margin-bottom:6px;
 }
 .footer-copy{ font-size:11px; }

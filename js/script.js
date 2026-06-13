@@ -167,7 +167,30 @@
     } else {
       msg.value = block + (msg.value ? '\n\n' + msg.value : '\n\n');
     }
+    // 「転記しました」を視覚で伝える（トースト＋入力欄の一瞬のハイライト）
+    showSimToast('概算 ¥' + yen(result.total) + ' をフォームに入力しました');
+    msg.classList.remove('is-flash');
+    void msg.offsetWidth; // リフローでアニメーションを再起動
+    msg.classList.add('is-flash');
   });
+
+  // 自動転記の確認トースト
+  function showSimToast(text) {
+    var toast = document.getElementById('simToast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'simToast';
+      toast.className = 'sim-toast';
+      toast.setAttribute('role', 'status');
+      document.body.appendChild(toast);
+    }
+    toast.textContent = '✓ ' + text;
+    toast.classList.remove('is-show');
+    void toast.offsetWidth;
+    toast.classList.add('is-show');
+    clearTimeout(showSimToast._t);
+    showSimToast._t = setTimeout(function () { toast.classList.remove('is-show'); }, 2600);
+  }
 
   /* ---- 2. フォーム（3状態UI／デモは擬似送信） ----
      本番でFormspreeを使う場合:
